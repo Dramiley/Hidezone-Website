@@ -7,10 +7,7 @@
     <meta name="theme-color" content="#000000">
 
     <link rel="icon" type="image/png" href="../icon.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../fonts.css">
 
     <style>
         /* ── ORIGINAL STEALTH PALETTE ── */
@@ -127,6 +124,29 @@
             text-transform: uppercase;
             text-shadow: 0 0 15px var(--accent-glow);
         }
+
+        .legal-footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #71717A;
+            white-space: nowrap;
+        }
+
+        .legal-footer a {
+            color: #71717A;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .legal-footer a:hover {
+            color: var(--accent);
+        }
     </style>
 
     <script>
@@ -168,6 +188,11 @@
         </div>
         <p class="hud-text" id="hud-status">Initializing...</p>
     </div>
+
+    <footer class="legal-footer">
+        <a href="../privacy.html">PRIVACY</a> |
+        <a href="../impressum.html">IMPRESSUM</a>
+    </footer>
 
 </body>
 </html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="canonical" href="https://hidezone.app/impressum.html">
+    <link rel="stylesheet" href="fonts.css">
+    <title>Impressum (Legal Notice) - HideZone</title>
+    <style>
+        :root {
+            --void: #000000;
+            --surface: #0A0A0A;
+            --surface-elevated: #141414;
+            --border: #1F1F1F;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1AA;
+            --text-muted: #71717A;
+            --accent: #00FF88;
+            --accent-dim: rgba(0, 255, 136, 0.08);
+            --accent-glow: rgba(0, 255, 136, 0.15);
+            --font-family: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--void);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* ── ANIMATED GRID BG ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 60px 40px;
+            background-color: var(--surface);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--mono);
+            color: var(--accent);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: var(--mono);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-top: 50px;
+            margin-bottom: 24px;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        strong {
+            color: var(--text-primary);
+        }
+
+        .contact-card {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 24px;
+            border-radius: 12px;
+            margin: 32px 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-method {
+            font-size: 1.05rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-label {
+            color: var(--text-primary);
+            font-weight: 600;
+            min-width: 100px;
+            font-family: var(--mono);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer a {
+            margin: 0 10px;
+            color: var(--text-muted);
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 16px 12px;
+                padding: 28px 16px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-card {
+                padding: 16px;
+                margin: 20px 0;
+            }
+
+            .contact-method {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                word-break: break-word;
+            }
+
+            .contact-label {
+                min-width: unset;
+                font-size: 0.85rem;
+                color: var(--text-muted);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p class="label">// Impressum &middot; Legal Notice</p>
+        <h1>Impressum</h1>
+        <p class="subtitle">Last updated: December 2026</p>
+
+        <h2>Information Pursuant to &sect; 5 DDG</h2>
+        <p>
+            <strong>Robin Morgenstern</strong><br>
+            Sole proprietor (Einzelunternehmer), operating as dramiley<br>
+            Blasewitzer Stra&szlig;e 41<br>
+            01307 Dresden<br>
+            Germany
+        </p>
+
+        <h2>VAT Identification Number</h2>
+        <p>
+            VAT ID pursuant to &sect; 27a of the German Value Added Tax Act (UStG):<br>
+            <strong>DE360273323</strong>
+        </p>
+
+        <h2>Contact</h2>
+        <div class="contact-card">
+            <div class="contact-method">
+                <span class="contact-label">Phone:</span>
+                <a href="tel:+4915678302284">+49 15678302284</a>
+            </div>
+            <div class="contact-method">
+                <span class="contact-label">Email:</span>
+                <a href="mailto:dramileydev@gmail.com">dramileydev@gmail.com</a>
+            </div>
+        </div>
+
+        <h2>Responsible for Content Pursuant to &sect; 18(2) MStV</h2>
+        <p>
+            <strong>Robin Morgenstern</strong><br>
+            Blasewitzer Stra&szlig;e 41<br>
+            01307 Dresden<br>
+            Germany
+        </p>
+
+        <h2>Consumer Dispute Resolution (&sect; 36 VSBG)</h2>
+        <p>We are neither obliged nor willing to participate in dispute resolution proceedings before a consumer
+            arbitration board (Verbraucherschlichtungsstelle).</p>
+
+        <h2>Further Legal Information</h2>
+        <p>For information on how data is handled, see our <a href="privacy.html">Privacy Policy</a>. For app usage
+            terms, see the <a href="terms.html">Legal Overview</a>.</p>
+
+        <footer class="footer">
+            &copy; 2026 HideZone. All rights reserved. <br><br>
+            <a href="index.html">HOME</a> |
+            <a href="updates.html">UPDATES</a> |
+            <a href="terms.html">LEGAL OVERVIEW</a> |
+            <a href="support.html">SUPPORT</a> |
+            <a href="privacy.html">PRIVACY</a> |
+            <a href="impressum.html">IMPRESSUM</a>
+        </footer>
+    </div>
+</body>
+
+</html>
