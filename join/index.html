@@ -3,121 +3,345 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join HideZone Lobby</title>
+  <title>Join Lobby – HideZone</title>
+  <meta name="description" content="Tap to join this HideZone GPS Hide &amp; Seek lobby." />
+  <meta name="theme-color" content="#000000" />
+
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <link rel="stylesheet" href="../fonts.css" />
+
+  <!-- Rich social / messenger invite previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HIDEZONE" />
+  <meta property="og:title" content="Join my HideZone game!" />
+  <meta property="og:description" content="Tap the invite link to open HideZone and jump straight into the lobby." />
+  <meta property="og:url" content="https://hidezone.app/join/" />
+  <meta property="og:image" content="https://hidezone.app/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Join my HideZone game!" />
+  <meta name="twitter:description" content="Tap the invite link to open HideZone and jump straight into the lobby." />
+  <meta name="twitter:image" content="https://hidezone.app/icon.png" />
+
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #070a0f;
-      --surface: #111723;
-      --border: #243044;
-      --accent: #00ff88;
-      --on-accent: #04130b;
-      --text: #f3f6fb;
-      --muted: #98a4b8;
+      --void: #000000;
+      --surface: #0A0A0A;
+      --surface-elevated: #141414;
+      --border: #1F1F1F;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #00FF88;
+      --accent-dim: rgba(0, 255, 136, 0.08);
+      --accent-glow: rgba(0, 255, 136, 0.15);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--void);
+      color: var(--text-primary);
+      font-family: var(--sans);
       min-height: 100vh;
+      overflow-x: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #122136 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px 20px 64px;
+      position: relative;
     }
+
+    /* Animated stealth grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      animation: gridDrift 30s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(60px, 60px); }
+    }
+
+    /* Subtle scanline */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.4;
+      animation: scanLine 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    @keyframes scanLine {
+      0% { top: -2px; }
+      100% { top: 100%; }
+    }
+
+    /* HUD corner brackets */
+    .hud-corners {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hud-corners::before,
+    .hud-corners::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0.4;
+    }
+
+    .hud-corners::before {
+      top: 20px;
+      left: 20px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .hud-corners::after {
+      bottom: 20px;
+      right: 20px;
+      border-width: 0 2px 2px 0;
+    }
+
     .card {
+      position: relative;
+      z-index: 10;
       width: 100%;
       max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px var(--accent-dim);
     }
-    .brand {
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .brand-name {
+      font-family: var(--mono);
       font-size: 13px;
-      letter-spacing: 0.22em;
-      color: var(--accent);
+      letter-spacing: 3px;
+      color: var(--text-primary);
       font-weight: 700;
-      margin-bottom: 12px;
     }
+
+    .signal {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .signal .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+      box-shadow: 0 0 6px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--accent); }
+      50% { opacity: 0.35; box-shadow: 0 0 0 var(--accent); }
+    }
+
     h1 {
-      font-size: 22px;
-      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
-    p {
-      margin: 0 0 20px;
-      color: var(--muted);
+
+    .subtitle {
+      color: var(--text-secondary);
       font-size: 14px;
       line-height: 1.5;
+      margin-bottom: 20px;
     }
+
     .code-box {
       display: inline-block;
       padding: 12px 24px;
       margin-bottom: 20px;
       border-radius: 12px;
       border: 1px solid rgba(0, 255, 136, 0.35);
-      background: rgba(0, 255, 136, 0.08);
+      background: var(--accent-dim);
       color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--mono);
       font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      text-shadow: 0 0 18px var(--accent-glow);
     }
+
     .btn {
       display: block;
       width: 100%;
       padding: 14px 16px;
       border-radius: 12px;
-      font-size: 15px;
+      font-family: var(--sans);
+      font-size: 14px;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
       margin-bottom: 10px;
     }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: var(--accent);
-      color: var(--on-accent);
+      color: #000000;
+      box-shadow: 0 0 24px var(--accent-glow);
     }
+
+    .btn-primary:hover {
+      background: #1eff96;
+    }
+
     .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border-color: var(--border);
     }
+
+    .btn-secondary:hover {
+      border-color: rgba(0, 255, 136, 0.45);
+      color: var(--accent);
+    }
+
     .stores {
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
     }
+
+    .stores-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
     .store-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
+    .store-row .btn {
+      margin-bottom: 0;
+      padding: 12px 10px;
+      font-size: 12px;
+    }
+
+    .legal-footer {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .legal-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .legal-footer a:hover {
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
+  <div class="hud-corners"></div>
+
   <main class="card">
-    <div class="brand">HIDEZONE</div>
+    <div class="brand-row">
+      <img class="brand-icon" src="../icon.png" alt="HideZone" />
+      <span class="brand-name">HIDEZONE</span>
+    </div>
+
+    <div class="signal">
+      <span class="dot"></span>Lobby Invite
+    </div>
+
     <h1>Join Lobby</h1>
-    <p id="subtitle">Tap below to open HideZone with this Zone ID.</p>
+    <p id="subtitle" class="subtitle">Tap below to open HideZone with this Zone ID.</p>
+
     <div id="codeBox" class="code-box">----</div>
 
-    <a id="openBtn" class="btn btn-primary" href="hidezone://join/">OPEN IN HIDEZONE</a>
-    <button id="copyBtn" class="btn btn-secondary" type="button">COPY ZONE CODE</button>
+    <a id="openBtn" class="btn btn-primary" href="hidezone://join/">Open in HideZone</a>
+    <button id="copyBtn" class="btn btn-secondary" type="button">Copy Zone Code</button>
 
     <div class="stores">
-      <p>Don't have HideZone installed yet?</p>
+      <p class="stores-label">Don't have HideZone installed yet?</p>
       <div class="store-row">
         <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.hidezone.hidezone">Google Play</a>
         <a class="btn btn-secondary" href="https://apps.apple.com/app/id6759913726">App Store</a>
       </div>
     </div>
   </main>
+
+  <footer class="legal-footer">
+    <a href="../privacy.html">PRIVACY</a> |
+    <a href="../impressum.html">LEGAL NOTICE</a>
+  </footer>
 
   <script>
     (function () {
@@ -148,8 +372,8 @@
       copyBtn.addEventListener("click", function () {
         if (!code || !navigator.clipboard) return;
         navigator.clipboard.writeText(code).then(function () {
-          copyBtn.textContent = "COPIED";
-          setTimeout(function () { copyBtn.textContent = "COPY ZONE CODE"; }, 2000);
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy Zone Code"; }, 2000);
         });
       });
     })();
