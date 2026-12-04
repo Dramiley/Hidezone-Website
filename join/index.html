@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join HideZone Lobby</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a0f;
+      --surface: #111723;
+      --border: #243044;
+      --accent: #00ff88;
+      --on-accent: #04130b;
+      --text: #f3f6fb;
+      --muted: #98a4b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #122136 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .code-box {
+      display: inline-block;
+      padding: 12px 24px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      background: rgba(0, 255, 136, 0.08);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .stores {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">HIDEZONE</div>
+    <h1>Join Lobby</h1>
+    <p id="subtitle">Tap below to open HideZone with this Zone ID.</p>
+    <div id="codeBox" class="code-box">----</div>
+
+    <a id="openBtn" class="btn btn-primary" href="hidezone://join/">OPEN IN HIDEZONE</a>
+    <button id="copyBtn" class="btn btn-secondary" type="button">COPY ZONE CODE</button>
+
+    <div class="stores">
+      <p>Don't have HideZone installed yet?</p>
+      <div class="store-row">
+        <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.hidezone.hidezone">Google Play</a>
+        <a class="btn btn-secondary" href="https://apps.apple.com/app/id6759913726">App Store</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get("code") || "").trim();
+      if (!code) {
+        var parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts.length >= 2 && parts[0].toLowerCase() === "join") {
+          code = parts[1];
+        }
+      }
+      code = code.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
+      var codeBox = document.getElementById("codeBox");
+      var openBtn = document.getElementById("openBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var subtitle = document.getElementById("subtitle");
+
+      if (code) {
+        codeBox.textContent = code;
+        openBtn.href = "hidezone://join/" + encodeURIComponent(code);
+      } else {
+        codeBox.style.display = "none";
+        copyBtn.style.display = "none";
+        openBtn.style.display = "none";
+        subtitle.textContent = "Install HideZone below and enter the Zone ID shared by your host.";
+      }
+
+      copyBtn.addEventListener("click", function () {
+        if (!code || !navigator.clipboard) return;
+        navigator.clipboard.writeText(code).then(function () {
+          copyBtn.textContent = "COPIED";
+          setTimeout(function () { copyBtn.textContent = "COPY ZONE CODE"; }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
