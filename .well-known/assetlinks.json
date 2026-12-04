@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hidezone.hidezone",
+      "sha256_cert_fingerprints": [
+        "CC:07:80:0E:B3:D5:F7:92:D5:5D:B7:C3:FF:84:7B:38:5B:EE:29:F3:83:5D:7A:A3:6C:4F:5E:DA:50:B6:CC:B5"
+      ]
+    }
+  }
+]
