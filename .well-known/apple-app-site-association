@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "7GATS68CLP.com.hidezone.hidezone"
+        ],
+        "components": [
+          {
+            "/": "/join/*",
+            "comment": "Matches HideZone lobby invite links"
+          },
+          {
+            "/": "/join",
+            "comment": "Matches query-based HideZone lobby invite links"
+          }
+        ]
+      }
+    ]
+  }
+}
