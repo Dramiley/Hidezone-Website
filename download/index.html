@@ -125,6 +125,35 @@
             text-shadow: 0 0 15px var(--accent-glow);
         }
 
+        .fallback-btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .fallback-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .fallback-btn:hover {
+            background: rgba(0, 255, 136, 0.18);
+            border-color: var(--accent);
+        }
+
         .legal-footer {
             position: fixed;
             bottom: 20px;
@@ -149,6 +178,7 @@
         }
     </style>
 
+    <script src="../campaign.js"></script>
     <script>
         // iOS / iPadOS detection. iPadOS 13+ reports a Macintosh user agent,
         // so also check for a touch-capable display.
@@ -158,23 +188,53 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            // Real store & website links
-            var iosLink = "https://apps.apple.com/us/app/hidezone-gps-hide-seek/id6759913726";
-            var androidLink = "https://play.google.com/store/apps/details?id=com.hidezone.hidezone";
-            var fallbackLink = "https://hidezone.app";
+            var campaignApi = window.HideZoneCampaign;
+            var params = campaignApi ? campaignApi.parseCampaignParams() : { campaign: "" };
+
+            var iosLink = campaignApi
+                ? campaignApi.buildIosUrl(params)
+                : "https://apps.apple.com/us/app/hidezone-gps-hide-seek/id6759913726";
+            var androidLink = campaignApi
+                ? campaignApi.buildAndroidUrl(params)
+                : "https://play.google.com/store/apps/details?id=com.hidezone.hidezone";
+            var fallbackLink = campaignApi
+                ? campaignApi.buildFallbackUrl(params)
+                : "https://hidezone.app";
 
             var hudTextElement = document.getElementById("hud-status");
+            var fallbackBtn = document.getElementById("fallback-btn");
+
+            var targetUrl = fallbackLink;
+            var statusText = "Redirecting to Homepage...";
+            var buttonLabel = "Open HideZone.app";
+            var platform = "desktop";
 
             if (isIOS()) {
-                hudTextElement.innerText = "Redirecting to App Store...";
-                window.location.href = iosLink;
+                targetUrl = iosLink;
+                statusText = "Redirecting to App Store...";
+                buttonLabel = "Open App Store";
+                platform = "ios";
             } else if (/android/i.test(navigator.userAgent)) {
-                hudTextElement.innerText = "Redirecting to Play Store...";
-                window.location.href = androidLink;
-            } else {
-                hudTextElement.innerText = "Redirecting to Homepage...";
-                window.location.href = fallbackLink;
+                targetUrl = androidLink;
+                statusText = "Redirecting to Play Store...";
+                buttonLabel = "Open Google Play";
+                platform = "android";
             }
+
+            hudTextElement.innerText = statusText;
+            if (fallbackBtn) {
+                fallbackBtn.href = targetUrl;
+                fallbackBtn.textContent = buttonLabel;
+                setTimeout(function () {
+                    fallbackBtn.classList.add("visible");
+                }, 1200);
+            }
+
+            if (campaignApi && campaignApi.trackDownloadClick) {
+                campaignApi.trackDownloadClick(params, platform);
+            }
+
+            window.location.href = targetUrl;
         });
     </script>
 </head>
@@ -187,6 +247,7 @@
             <span class="dot"></span>System ready
         </div>
         <p class="hud-text" id="hud-status">Initializing...</p>
+        <a id="fallback-btn" class="fallback-btn" href="https://hidezone.app" rel="noopener noreferrer">Continue</a>
     </div>
 
     <footer class="legal-footer">

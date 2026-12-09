@@ -1211,6 +1211,12 @@
             }
         }, { passive: true });
     </script>
+    <script src="campaign.js"></script>
+    <script>
+        if (window.HideZoneCampaign) {
+            window.HideZoneCampaign.applyCampaignToStoreLinks();
+        }
+    </script>
 </body>
 
 </html>
